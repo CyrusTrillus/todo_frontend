@@ -33,7 +33,6 @@ export const useTodoStore = create<StoreType>((set) => ({
   addTodo: async (title, description) => {
     const todo = await addTodoApi(title, description);
     set((state) => ({ todos: [...state.todos, todo] }));
-    alert("Todo added successfully!");
   },
 
   toggleTodo: async (id) => {
@@ -48,7 +47,6 @@ export const useTodoStore = create<StoreType>((set) => ({
     set((state) => ({
       todos: state.todos.filter((t) => t._id !== id),
     }));
-    alert("Todo removed successfully!");
   },
 
   editTodo: async (id, newTitle, newDescription) => {
@@ -56,6 +54,5 @@ export const useTodoStore = create<StoreType>((set) => ({
     set((state) => ({
       todos: state.todos.map((t) => (t._id === id ? updated : t)),
     }));
-    alert("Todo updated successfully!");
   },
 }));
